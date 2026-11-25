@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brillia Cleaning — new website coming soon</title>
+  <meta name="description" content="Brillia Cleaning, Sydney. We find, check, train and manage your cleaner, so you never have to worry. New website coming soon.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cobalt: #233FE8;
+      --lemon: #FFE500;
+      --charcoal: #202124;
+      --offwhite: #F7F7F5;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--cobalt);
+      color: #FFFFFF;
+      font-family: Inter, system-ui, sans-serif;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      padding: 48px 24px;
+      text-align: center;
+    }
+    .logo {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 0.06em;
+      font-size: clamp(56px, 14vw, 132px);
+    }
+    .wordmark {
+      font-family: Syne, sans-serif;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .wordmark svg {
+      width: 1.022em;
+      height: 0.69em;
+      vertical-align: baseline;
+      overflow: visible;
+    }
+    .tagline {
+      display: flex;
+      justify-content: space-between;
+      font-family: Syne, sans-serif;
+      font-weight: 700;
+      font-size: 0.16em;
+      padding: 0 0.2em;
+    }
+    h1 {
+      margin: 0;
+      font-family: Syne, sans-serif;
+      font-weight: 700;
+      font-size: clamp(26px, 5vw, 44px);
+      line-height: 1.15;
+    }
+    h1 span { color: var(--lemon); }
+    p.lead {
+      margin: 0;
+      max-width: 520px;
+      font-size: 18px;
+      line-height: 1.55;
+      color: #DCE3FF;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 0 28px;
+      border-radius: 999px;
+      background: var(--lemon);
+      color: var(--charcoal);
+      font-weight: 600;
+      font-size: 16px;
+      text-decoration: none;
+    }
+    .button:hover { background: #FFF06A; }
+    footer {
+      padding: 20px 24px;
+      text-align: center;
+      font-size: 14px;
+      color: #DCE3FF;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="logo" aria-label="Brillia Cleaning">
+      <div class="wordmark">
+        <svg viewBox="0 0 1022 690" aria-hidden="true">
+          <defs>
+            <mask id="sparkle-cut">
+              <rect x="-300" y="-300" width="1600" height="1400" fill="#fff"/>
+              <path fill="#000" d="M542 262 C552 408 607 440 867 445 C607 450 552 482 542 628 C532 482 477 450 217 445 C477 440 532 408 542 262Z"/>
+            </mask>
+          </defs>
+          <g mask="url(#sparkle-cut)" fill="currentColor">
+            <rect x="80" y="0" width="240" height="690"/>
+            <ellipse cx="542" cy="445" rx="402" ry="260"/>
+          </g>
+        </svg>rillia
+      </div>
+      <div class="tagline" aria-hidden="true">
+        <span>C</span><span>L</span><span>E</span><span>A</span><span>N</span><span>I</span><span>N</span><span>G</span>
+      </div>
+    </div>
+
+    <h1>Something new is <span>coming.</span></h1>
+    <p class="lead">We find, check, train and manage your cleaner, so you never have to worry. Our new website is on the way.</p>
+
+    <a class="button" href="https://www.instagram.com/brilliacleaning/">Follow us on Instagram</a>
+  </main>
+
+  <footer>Brillia Cleaning · Sydney</footer>
+</body>
+</html>
