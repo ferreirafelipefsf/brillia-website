@@ -63,8 +63,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .menu a:hover, .menu a:focus-visible { background: var(--glass); outline: none; }
 
 /* 1 + 2: Hero shrinking into the Mission card */
-#scene { position: relative; height: 230vh; }
-.stage { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--header-h)); height: calc(100vh - var(--header-h) - env(safe-area-inset-top, 0px)); overflow: hidden; }
+#scene { position: relative; height: 230vh; height: 230svh; }
+.stage { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--header-h)); height: calc(100vh - var(--header-h) - env(safe-area-inset-top, 0px)); height: calc(100svh - var(--header-h) - env(safe-area-inset-top, 0px)); overflow: hidden; }
+.hero-copy, .mission-text { will-change: opacity, transform; }
 .hero-media { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 1; overflow: hidden; background: var(--night); }
 .hero-media img, .hero-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .hero-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(12,30,91,.78), rgba(12,30,91,.1) 62%); }
@@ -350,6 +351,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .reviews { padding-block: 16px 56px; }
 }
 @media (max-width: 760px) {
+  #scene { height: 200vh; height: 200svh; }
   .mission .wrap { grid-template-columns: 1fr; gap: 22px; align-content: center; }
   .mission-slot { aspect-ratio: 16 / 11; }
   .mission-text p { font-size: 16px; }
@@ -636,20 +638,24 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   const heroCopy = document.getElementById('heroCopy');
   const mission = document.getElementById('mission');
   const slot = document.getElementById('missionSlot');
+  const missionText = mission.querySelector('.mission-text');
   function updateScene() {
     const p = progress(scene);
     const stage = media.parentElement.getBoundingClientRect();
     const s = slot.getBoundingClientRect();
-    const t = ease(clamp((p - .08) / .55));
+    const t = ease(clamp((p - .02) / .58));
     const L = (s.left - stage.left) * t, T = (s.top - stage.top) * t;
     const W = stage.width + (s.width - stage.width) * t, H = stage.height + (s.height - stage.height) * t;
     Object.assign(media.style, { left: L + 'px', top: T + 'px', width: W + 'px', height: H + 'px', borderRadius: (28 * t) + 'px' });
-    const fade = clamp(1 - p * 3.2);
+    const fade = clamp(1 - p * 2.6);
     heroCopy.style.opacity = fade;
+    heroCopy.style.transform = `translateY(${(-28 * (1 - fade)).toFixed(1)}px)`;
     heroCopy.style.pointerEvents = fade < .3 ? 'none' : 'auto';
     shade.style.opacity = clamp(.15 + fade);
     heroPh.style.opacity = fade;
-    mission.style.opacity = clamp((t - .8) / .2);
+    const mt = clamp((t - .74) / .26);
+    mission.style.opacity = mt;
+    missionText.style.transform = `translateY(${(22 * (1 - mt)).toFixed(1)}px)`;
   }
 
   /* How it works: line fills, steps light up, icons turn yellow and draw */
