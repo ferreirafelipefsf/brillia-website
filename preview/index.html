@@ -1,19 +1,17 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en-AU">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Brillia — website preview (not final)</title>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;700;800&family=Marcellus&display=swap">
 <style>
-/* Layout: v4 structure (8 screens, hero shrinks into the Mission card) dressed in "Clean light": sunlit homes, every word in Brillia Blue, yellow as flat bands and the main button. Single light look by choice. */
+/* v6 (5 Dec): new hero (living photo, big title, mission line, postcode bar) fading into a navy Reviews area; rest of the page as v5. Service cards keep the v5 wipe. */
 :root {
   --blue: #14329A;
   --yellow: #FFC727;
@@ -49,53 +47,79 @@ section { scroll-margin-top: calc(var(--header-h) + env(safe-area-inset-top, 0px
 .ph { position: absolute; top: 14px; left: 14px; z-index: 3; font-size: 12px; font-weight: 500; background: rgba(255,255,255,.9); color: var(--blue); border-radius: 999px; padding: 3px 10px; }
 
 /* Header */
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--linen); }
-.site-header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: color-mix(in srgb, var(--linen) 94%, transparent); backdrop-filter: blur(8px); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--night); }
+.site-header { position: fixed; left: 0; right: 0; top: env(safe-area-inset-top, 0px); z-index: 9; color: var(--white); transition: background .3s, color .3s, box-shadow .3s; }
+.site-header.solid { background: color-mix(in srgb, var(--linen) 94%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: var(--blue); box-shadow: 0 1px 0 var(--line); }
+.site-header.dark { background: color-mix(in srgb, var(--night) 92%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.logo .lg-blue { display: none; }
+.site-header.solid .logo .lg-white { display: none; }
+.site-header.solid .logo .lg-blue { display: block; }
 .site-header .wrap { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; gap: 12px; position: relative; }
 .logo img { height: 36px; width: auto; display: block; }
 .head-r { display: flex; align-items: center; gap: 10px; }
-.phone { display: inline-flex; align-items: center; gap: 8px; border: 1.5px solid var(--blue); border-radius: 999px; padding: 9px 16px; font-weight: 500; font-size: 15px; text-decoration: none; white-space: nowrap; }
+.phone { display: inline-flex; align-items: center; gap: 8px; border: 1.5px solid currentColor; border-radius: 999px; padding: 9px 16px; font-weight: 500; font-size: 15px; text-decoration: none; white-space: nowrap; }
 .site-header .btn { padding: 10px 18px; font-size: 15px; }
-.menu-b { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--blue); background: transparent; display: grid; place-content: center; gap: 4px; cursor: pointer; }
-.menu-b span { display: block; width: 18px; height: 2px; background: var(--blue); border-radius: 2px; }
-.menu { position: absolute; top: calc(var(--header-h) - 4px); right: max(16px, env(safe-area-inset-right, 0px)); background: var(--white); border-radius: 20px; padding: 10px; display: flex; flex-direction: column; min-width: 220px; box-shadow: 0 0 0 1px var(--line); }
+.menu-b { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid currentColor; background: transparent; display: grid; place-content: center; gap: 4px; cursor: pointer; }
+.menu-b span { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; }
+.menu { color: var(--blue); position: absolute; top: calc(var(--header-h) - 4px); right: max(16px, env(safe-area-inset-right, 0px)); background: var(--white); border-radius: 20px; padding: 10px; display: flex; flex-direction: column; min-width: 220px; box-shadow: 0 0 0 1px var(--line); }
+.menu[hidden] { display: none; }
 .menu a { text-decoration: none; font-weight: 500; font-size: 17px; padding: 10px 14px; border-radius: 12px; }
 .menu a:hover, .menu a:focus-visible { background: var(--glass); outline: none; }
 
-/* 1 + 2: Hero shrinking into the Mission card */
-#scene { position: relative; height: 230vh; height: 230svh; }
-.stage { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--header-h)); height: calc(100vh - var(--header-h) - env(safe-area-inset-top, 0px)); height: calc(100svh - var(--header-h) - env(safe-area-inset-top, 0px)); overflow: hidden; }
-.hero-copy, .mission-text { will-change: opacity, transform; }
-.hero-media { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 1; overflow: hidden; background: var(--night); }
-.hero-media img, .hero-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
-.hero-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(12,30,91,.78), rgba(12,30,91,.1) 62%); }
-.hero-copy { position: absolute; inset: 0; z-index: 2; display: flex; align-items: flex-end; padding-bottom: clamp(28px, 7vh, 72px); color: var(--white); }
-.hero-copy .wrap { width: 100%; display: grid; gap: 16px; justify-items: start; }
-.hero-copy h1 { font-size: clamp(48px, 9vw, 104px); line-height: .95; letter-spacing: -.04em; }
-.hero-copy p { font-size: 18px; max-width: 40ch; }
-.pcbar { display: flex; align-items: center; gap: 6px; background: var(--white); border-radius: 999px; padding: 4px 4px 4px 18px; width: min(400px, 100%); margin-top: 6px; }
-.pcbar input { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 16px; font-weight: 500; color: var(--blue); padding: 6px 0; }
-.pcbar input::placeholder { color: var(--muted); opacity: .75; }
+/* 1: Hero — living photo, navy shade that fades to solid at the bottom so it flows into Reviews */
+.hero { position: relative; height: 100vh; height: 100svh; min-height: 600px; overflow: hidden; background: var(--night); }
+.hero-photo { position: absolute; inset: 0; }
+.hero-photo video { width: 100%; height: 100%; object-fit: cover; object-position: 55% 50%; display: block; }
+.hero-shade { position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(12,30,91,.55) 0%, rgba(12,30,91,0) 22%),
+    linear-gradient(90deg, rgba(12,30,91,.78) 0%, rgba(12,30,91,.45) 38%, rgba(12,30,91,0) 64%),
+    linear-gradient(0deg, rgba(12,30,91,1) 0%, rgba(12,30,91,.6) 16%, rgba(12,30,91,0) 46%); }
+.hero-copy { position: absolute; inset: 0; z-index: 2; display: flex; align-items: flex-end; padding-bottom: clamp(40px, 9svh, 96px); color: var(--white); }
+.hero-copy .copy { max-width: 780px; }
+.hero-copy h1 { font-size: clamp(60px, 9.4vw, 148px); line-height: .88; letter-spacing: -.05em; text-shadow: 0 2px 30px rgba(12,30,91,.25); text-wrap: initial; }
+.hero-copy h1 .ln > span { position: relative; white-space: nowrap; }
+.hero-copy h1 .hl { color: var(--yellow); }
+.spark { position: absolute; right: -.38em; top: -.02em; width: .34em; height: .34em; color: var(--yellow); }
+.spark svg { width: 100%; height: 100%; display: block; }
+.hero-copy .sub { margin-top: 22px; font-size: 21px; font-weight: 500; max-width: 40ch; opacity: .95; }
+.pcbar { display: flex; align-items: center; gap: 6px; background: var(--white); border-radius: 999px; padding: 6px 6px 6px 22px; width: min(470px, 100%); margin-top: 26px; }
+.pcbar input { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 17px; font-weight: 500; color: var(--blue); padding: 9px 0; }
+.pcbar input::placeholder { color: var(--muted); opacity: .8; }
 .pcbar input:focus-visible { outline: none; }
 .pcbar:focus-within { box-shadow: 0 0 0 3px var(--yellow); }
-.pcbar .btn { padding: 9px 16px; font-size: 15px; }
-.pc-msg { min-height: 24px; font-weight: 500; font-size: 15px; }
-.mission { position: absolute; inset: 0; z-index: 0; display: flex; align-items: center; }
-.mission .wrap { width: 100%; display: grid; grid-template-columns: 5fr 6fr; gap: 56px; align-items: center; }
-.mission-slot { aspect-ratio: 16 / 10; width: 100%; }
-.mission-text { display: grid; gap: 16px; min-width: 0; }
-.mission-text h2 { font-size: clamp(28px, 3.6vw, 44px); line-height: 1.1; }
-.mission-text p { color: var(--muted); max-width: 52ch; font-size: 18px; }
+.pcbar .btn { background: var(--blue); color: var(--white); }
+.pc-msg { min-height: 0; font-weight: 500; font-size: 15px; margin-top: 10px; }
+.pc-msg:empty { display: none; }
+.trust { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 16px 0 0; padding: 0; list-style: none; font-size: 15px; font-weight: 500; }
+.trust li { display: inline-flex; align-items: center; gap: 7px; }
+.trust li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--yellow); }
 
-/* Reviews: 3 fixed */
-.reviews { padding-block: 24px 88px; }
-.rev-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.review { margin: 0; background: var(--glass); border-radius: var(--r-card); padding: 28px; display: flex; flex-direction: column; gap: 18px; }
-.review blockquote { margin: 0; font-family: var(--quote); font-size: clamp(20px, 2.1vw, 24px); line-height: 1.4; }
-.review figcaption { font-weight: 500; font-size: 15px; margin-top: auto; }
-.review .tagp { align-self: flex-start; font-size: 12px; color: var(--muted); border: 1px dashed var(--muted); border-radius: 999px; padding: 2px 10px; }
-.more { margin-top: 18px; }
-.more a { font-weight: 500; text-underline-offset: 4px; }
+/* 2: Reviews — same navy as the hero's fade, white cards (Facebook widget goes here later) */
+.rv { background: var(--night); color: var(--white); padding: clamp(24px, 4vw, 56px) 0 clamp(64px, 7vw, 100px); }
+.stars { display: inline-flex; gap: 3px; color: var(--yellow); }
+.stars svg { width: 18px; height: 18px; display: block; }
+.rv-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 40px) / 3); gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
+.rv-track::-webkit-scrollbar { display: none; }
+.rv-card { scroll-snap-align: start; background: var(--white); color: var(--night); border-radius: 22px; box-shadow: 0 14px 40px rgba(0,0,0,.18); padding: 28px; display: flex; flex-direction: column; gap: 14px; min-height: 280px; }
+.rv-who { display: flex; align-items: center; gap: 12px; }
+.rv-avatar { width: 46px; height: 46px; border-radius: 50%; background: var(--blue); color: var(--white); display: grid; place-content: center; font-weight: 800; }
+.rv-name { font-weight: 700; line-height: 1.2; }
+.rv-meta { color: var(--muted); font-size: 14px; }
+.rv-text { font-size: 18px; line-height: 1.5; flex: 1; }
+.rv-foot { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; }
+.rv-foot svg { width: 18px; height: 18px; color: #1877F2; }
+.rv-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 24px; }
+.rv-dots { display: flex; gap: 8px; }
+.rv-dots i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: .3; }
+.rv-dots i.on { opacity: 1; width: 22px; border-radius: 99px; }
+.rv-arrows { display: flex; gap: 10px; }
+.rv-arrows button { width: 46px; height: 46px; border-radius: 50%; border: 2px solid currentColor; background: transparent; color: inherit; font-size: 20px; cursor: pointer; }
+.rv-arrows button:hover { background: var(--white); border-color: var(--white); color: var(--night); }
+.rv-note { margin-top: 20px; font-size: 14px; opacity: .7; }
+.rv-skeleton { display: none; }
+.show-skel .rv-skeleton { display: block; }
+.show-skel .rv-widget { display: none; }
 
 /* 3: Services, photo cards on a yellow band */
 .svchead { background: var(--yellow); }
@@ -316,9 +340,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .hero-copy h1 .ln > span { display: inline-block; }
 .arrive .hero-copy h1 .ln > span { animation: rise .9s cubic-bezier(.2,.8,.2,1) both; }
 .arrive .hero-copy h1 .ln:nth-child(2) > span { animation-delay: .12s; }
-.arrive .hero-copy .wrap > p:not(.pc-msg) { animation: fadeup .8s .35s cubic-bezier(.2,.8,.2,1) both; }
+.arrive .hero-copy .sub { animation: fadeup .8s .35s cubic-bezier(.2,.8,.2,1) both; }
 .arrive .pcbar { animation: fadeup .8s .5s cubic-bezier(.2,.8,.2,1) both; }
-.arrive .hero-media video { animation: settle 1.6s cubic-bezier(.2,.8,.2,1) both; }
+.arrive .hero-photo video { animation: settle 1.8s cubic-bezier(.2,.8,.2,1) both; }
+.arrive .trust { animation: fadeup .8s .65s cubic-bezier(.2,.8,.2,1) both; }
+.arrive .spark { animation: twinkle 1s 1.3s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes twinkle { 0% { opacity: 0; transform: scale(0) rotate(-90deg); } 60% { opacity: 1; transform: scale(1.3) rotate(8deg); } 100% { opacity: 1; transform: none; } }
 @keyframes rise { from { transform: translateY(105%); } to { transform: none; } }
 @keyframes fadeup { from { opacity: .001; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes settle { from { transform: scale(1.06); } to { transform: none; } }
@@ -336,7 +363,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .opts button[aria-pressed="true"] { animation: pop .25s cubic-bezier(.3,1.6,.5,1); }
 @keyframes pop { 50% { transform: scale(1.05); } }
 @media (prefers-reduced-motion: reduce) {
-  .arrive .hero-copy h1 .ln > span, .arrive .hero-copy .wrap > p, .arrive .pcbar, .arrive .hero-media video, .wipe.in::after, .opts button[aria-pressed="true"], .estbox { animation: none; }
+  .arrive .hero-copy h1 .ln > span, .arrive .hero-copy .sub, .arrive .pcbar, .arrive .trust, .arrive .spark, .arrive .hero-photo video, .wipe.in::after, .opts button[aria-pressed="true"], .estbox { animation: none; }
   .wipe-pre .wipe > img { clip-path: none; transition: none; }
   .btn:hover, .btn:active { transform: none; }
 }
@@ -346,15 +373,23 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .svcrow { --cw: calc((100vw - 32px) * .44); --ph: calc(var(--cw) * .6667 * .72); }
   .cards { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 44%; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding-inline: max(16px, env(safe-area-inset-left, 0px)); scroll-padding-inline: max(16px, env(safe-area-inset-left, 0px)); padding-bottom: 8px; }
   .card { scroll-snap-align: start; }
-  .rev-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 44%; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding-inline: max(16px, env(safe-area-inset-left, 0px)); scroll-padding-inline: max(16px, env(safe-area-inset-left, 0px)); padding-bottom: 8px; }
-  .review { scroll-snap-align: start; padding: 22px; }
-  .reviews { padding-block: 16px 56px; }
+  .rv-track { grid-auto-columns: 44%; }
 }
 @media (max-width: 760px) {
-  #scene { height: 200vh; height: 200svh; }
-  .mission .wrap { grid-template-columns: 1fr; gap: 22px; align-content: center; }
-  .mission-slot { aspect-ratio: 16 / 11; }
-  .mission-text p { font-size: 16px; }
+  .hero-photo video { object-position: 84% 50%; }
+  .hero-shade { background:
+    linear-gradient(180deg, rgba(12,30,91,.55) 0%, rgba(12,30,91,0) 20%),
+    linear-gradient(0deg, rgba(12,30,91,1) 0%, rgba(12,30,91,.6) 45%, rgba(12,30,91,0) 72%); }
+  .hero-copy { padding-bottom: 32px; }
+  .hero-copy h1 { font-size: clamp(50px, 14.6vw, 84px); }
+  .hero-copy .sub { font-size: 18px; margin-top: 14px; }
+  .pcbar { margin-top: 20px; padding-left: 18px; }
+  .pcbar input { font-size: 16px; }
+  .pcbar .btn { padding: 12px 16px; font-size: 15px; }
+  .trust { font-size: 14px; }
+  .rv-track { grid-auto-columns: 86%; gap: 14px; }
+  .rv-card { padding: 22px; min-height: 0; }
+  .rv-arrows { display: none; }
   .how-grid, .faq-grid { grid-template-columns: 1fr; gap: 28px; }
   .how-left { position: static; }
   .steps { padding-left: 68px; gap: 52px; }
@@ -375,7 +410,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .cards { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: minmax(0, 1fr); overflow: visible; margin-inline: 0; padding-inline: 0; gap: 40px; scroll-snap-type: none; }
   .card img { aspect-ratio: 16 / 9; }
   .card h3 { margin-top: 16px; }
-  .rev-grid { grid-auto-columns: 82%; }
 }
 @media (max-width: 420px) {
   .site-header .btn { display: none; }
@@ -389,12 +423,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .step.is-on .node path, .step.final.is-on .node, .step.final.is-on .node::after { animation: none; }
 }
 </style>
-
 </head>
 <body>
+
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="#top"><img src="img/logo.svg" alt="Brillia"></a>
+    <a class="logo" href="#top"><img class="lg-white" src="img/logo-on-blue.svg" alt="Brillia"><img class="lg-blue" src="img/logo.svg" alt="" aria-hidden="true"></a>
     <div class="head-r">
       <a class="phone" href="tel:+61452382555" aria-label="Call 0452 382 555"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.6 3.6a1 1 0 01-.25 1z" fill="currentColor"/></svg><span>0452 382 555</span></a>
       <a class="btn" href="#quote">Book now</a>
@@ -407,47 +441,46 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 </header>
 
 <main id="top">
-  <!-- 1 Hero + 2 Mission: one scroll scene -->
-  <section id="scene" aria-label="Hero and mission">
-    <div class="stage">
-      <div class="mission" id="mission">
-        <div class="wrap">
-          <div class="mission-slot" id="missionSlot" aria-hidden="true"></div>
-          <div class="mission-text">
-            <h2>We find, train and look after our cleaners, so you get someone great and they stay.</h2>
-            <p>And if your cleaner moves on, we introduce and train the next one and handle the handover. You never start from scratch.</p>
-          </div>
-        </div>
-      </div>
-      <div class="hero-media" id="heroMedia">
-        <video id="heroVid" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
-        <div class="hero-shade" id="heroShade"></div>
-        <span class="ph" id="heroPh" hidden></span>
-      </div>
-      <div class="hero-copy" id="heroCopy">
-        <div class="wrap">
-          <h1><span class="ln"><span>Your cleaner,</span></span><span class="ln"><span>sorted.</span></span></h1>
-          <p>Trusted home, Airbnb and office cleaning across Sydney’s Inner West.</p>
+  <!-- 1 Hero: living photo, title, mission line, postcode bar -->
+  <section class="hero" id="hero" aria-label="Brillia Cleaning">
+    <div class="hero-photo"><video src="img/living.mp4" poster="img/living-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video></div>
+    <div class="hero-shade"></div>
+    <div class="hero-copy">
+      <div class="wrap" style="width:100%">
+        <div class="copy">
+          <h1><span class="ln"><span>Your cleaner,</span></span><span class="ln"><span class="hl">sorted.<i class="spark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0z" fill="currentColor"/></svg></i></span></span></h1>
+          <p class="sub">We find, train and look after our cleaners, so you get someone great and they stay.</p>
           <form class="pcbar" id="pcForm" novalidate>
             <label for="pc" class="sr">Your postcode</label>
             <input id="pc" inputmode="numeric" maxlength="4" autocomplete="postal-code" placeholder="Enter your postcode">
             <button class="btn" type="submit">Get a free quote</button>
           </form>
           <p class="pc-msg" id="pcMsg" aria-live="polite"></p>
+          <ul class="trust"><li>Fully insured</li><li>Trained cleaners</li><li>Inner West locals</li></ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2b Reviews: 3 fixed -->
-  <section class="reviews" id="reviews" aria-label="Reviews">
+  <!-- 2 Reviews: skeleton in the shape of the Facebook reviews widget -->
+  <section class="rv" id="reviews" aria-label="Reviews">
     <div class="wrap">
-      <div class="rev-grid">
-        <figure class="review"><span class="tagp">Placeholder</span><blockquote>“The house feels brand new every time. Reliable, careful and lovely to deal with.”</blockquote><figcaption>Client name, Dulwich Hill</figcaption></figure>
-        <figure class="review"><span class="tagp">Placeholder</span><blockquote>“Our Airbnb is always guest-ready, and I don’t have to think about it.”</blockquote><figcaption>Client name, Marrickville</figcaption></figure>
-        <figure class="review"><span class="tagp">Placeholder</span><blockquote>“Easy to book, on time, and they notice the little things.”</blockquote><figcaption>Client name, Annandale</figcaption></figure>
+      <!-- Trustindex Facebook reviews widget (free trial of a Pro layout, 5 Dec) -->
+      <div class="rv-widget"><script defer async src='https://cdn.trustindex.io/loader.js?f0f57e987ec3205569664691d6b'></script></div>
+      <!-- Skeleton kept for comparison: ?rv=skeleton -->
+      <div class="rv-skeleton" id="rvSkeleton">
+      <div class="rv-track" id="rvTrack">
+          <article class="rv-card"><div class="rv-who"><span class="rv-avatar">S</span><div><div class="rv-name">Client name</div><div class="rv-meta">Dulwich Hill · placeholder</div></div></div><span class="stars" aria-label="5 out of 5"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6 6 20.9l1.3-6.7-5-4.7 6.8-.8z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6 6 20.9l1.3-6.7-5-4.7 6.8-.8z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6 6 20.9l1.3-6.7-5-4.7 6.8-.8z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6 6 20.9l1.3-6.7-5-4.7 6.8-.8z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6 6 20.9l1.3-6.7-5-4.7 6.8-.8z"/></svg></span><p class="rv-text">“The house feels brand new every time. Reliable, careful and lovely to deal with.”</p><div class="rv-foot"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 10-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0024 12z"/></svg><span>Posted on Facebook</span></div></article>
+          <article class="rv-card"><div class="rv-who"><span class="rv-avatar">M</span><div><div class="rv-name">Client name</div><div class="rv-meta">Marrickville · placeholder</div></div></div><span class="stars" aria-label="5 out of 5"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6 6 20.9l1.3-6.7-5-4.7 6.8-.8z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6 6 20.9l1.3-6.7-5-4.7 6.8-.8z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6 6 20.9l1.3-6.7-5-4.7 6.8-.8z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6 6 20.9l1.3-6.7-5-4.7 6.8-.8z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6 6 20.9l1.3-6.7-5-4.7 6.8-.8z"/></svg></span><p class="rv-text">“Our Airbnb is always guest-ready, and I don’t have to think about it.”</p><div class="rv-foot"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 10-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0024 12z"/></svg><span>Posted on Facebook</span></div></article>
+          <article class="rv-card"><div class="rv-who"><span class="rv-avatar">J</span><div><div class="rv-name">Client name</div><div class="rv-meta">Annandale · placeholder</div></div></div><span class="stars" aria-label="5 out of 5"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6 6 20.9l1.3-6.7-5-4.7 6.8-.8z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6 6 20.9l1.3-6.7-5-4.7 6.8-.8z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6 6 20.9l1.3-6.7-5-4.7 6.8-.8z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6 6 20.9l1.3-6.7-5-4.7 6.8-.8z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6 6 20.9l1.3-6.7-5-4.7 6.8-.8z"/></svg></span><p class="rv-text">“Easy to book, on time, and they notice the little things.”</p><div class="rv-foot"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 10-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0024 12z"/></svg><span>Posted on Facebook</span></div></article>
+          <article class="rv-card"><div class="rv-who"><span class="rv-avatar">L</span><div><div class="rv-name">Client name</div><div class="rv-meta">Leichhardt · placeholder</div></div></div><span class="stars" aria-label="5 out of 5"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6 6 20.9l1.3-6.7-5-4.7 6.8-.8z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6 6 20.9l1.3-6.7-5-4.7 6.8-.8z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6 6 20.9l1.3-6.7-5-4.7 6.8-.8z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6 6 20.9l1.3-6.7-5-4.7 6.8-.8z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6 6 20.9l1.3-6.7-5-4.7 6.8-.8z"/></svg></span><p class="rv-text">“Same lovely cleaner every fortnight. It’s such a relief to come home to.”</p><div class="rv-foot"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 10-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0024 12z"/></svg><span>Posted on Facebook</span></div></article>
       </div>
-      <p class="more"><a href="https://www.facebook.com/brilliacleaning" target="_blank" rel="noopener">Read more reviews on Facebook</a></p>
+      <div class="rv-nav">
+        <div class="rv-dots" id="rvDots" aria-hidden="true"><i class="on"></i><i></i></div>
+        <div class="rv-arrows"><button type="button" id="rvPrev" aria-label="Previous reviews">←</button><button type="button" id="rvNext" aria-label="Next reviews">→</button></div>
+      </div>
+      <p class="rv-note">Skeleton: the real Facebook reviews widget replaces these cards.</p>
+      </div>
     </div>
   </section>
 
@@ -603,17 +636,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 <script>
 (() => {
-  /* Hero video: phones get a vertical version reframed on each shot's subject */
-  const heroVid = document.getElementById('heroVid');
-  const phoneVid = matchMedia('(max-width: 760px)').matches;
-  heroVid.poster = phoneVid ? 'img/hero-poster-phone.jpg' : 'img/hero-poster.jpg';
-  heroVid.src = phoneVid ? 'img/hero-phone.mp4' : 'img/hero.mp4';
-  const tryPlay = heroVid.play && heroVid.play(); if (tryPlay && tryPlay.catch) tryPlay.catch(() => {});
-
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const progress = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight * .9)); };
 
   /* Menu */
   const mb = document.querySelector('.menu-b'), menu = document.getElementById('menu');
@@ -630,34 +655,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   ];
   document.getElementById('cards').innerHTML = services.map(s => `<article class="card"><div class="wipe"><img src="img/svc-${s.id}.jpg" alt="${s.alt}"></div><h3>${s.name}</h3><p>${s.line}</p><ul>${s.ticks.map(t => `<li>${tick}${t}</li>`).join('')}</ul><a class="cardlink" href="#quote" data-svc="${s.id}">${s.book}</a></article>`).join('');
 
-  /* Scene: hero media shrinks into the mission card */
-  const scene = document.getElementById('scene');
-  const media = document.getElementById('heroMedia');
-  const shade = document.getElementById('heroShade');
-  const heroPh = document.getElementById('heroPh');
-  const heroCopy = document.getElementById('heroCopy');
-  const mission = document.getElementById('mission');
-  const slot = document.getElementById('missionSlot');
-  const missionText = mission.querySelector('.mission-text');
-  function updateScene() {
-    const p = progress(scene);
-    const stage = media.parentElement.getBoundingClientRect();
-    const s = slot.getBoundingClientRect();
-    const t = ease(clamp((p - .02) / .58));
-    const L = (s.left - stage.left) * t, T = (s.top - stage.top) * t;
-    const W = stage.width + (s.width - stage.width) * t, H = stage.height + (s.height - stage.height) * t;
-    Object.assign(media.style, { left: L + 'px', top: T + 'px', width: W + 'px', height: H + 'px', borderRadius: (28 * t) + 'px' });
-    const fade = clamp(1 - p * 2.6);
-    heroCopy.style.opacity = fade;
-    heroCopy.style.transform = `translateY(${(-28 * (1 - fade)).toFixed(1)}px)`;
-    heroCopy.style.pointerEvents = fade < .3 ? 'none' : 'auto';
-    shade.style.opacity = clamp(.15 + fade);
-    heroPh.style.opacity = fade;
-    const mt = clamp((t - .74) / .26);
-    mission.style.opacity = mt;
-    missionText.style.transform = `translateY(${(22 * (1 - mt)).toFixed(1)}px)`;
-  }
-
   /* How it works: line fills, steps light up, icons turn yellow and draw */
   const stepsBox = document.getElementById('steps');
   const fill = document.getElementById('railFill');
@@ -673,7 +670,28 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     stepEls.forEach(el => el.classList.toggle('is-on', c(el) <= top + f * (end - top) + 2));
   }
 
-  function onScroll() { updateScene(); updateSteps(); }
+  /* Header: transparent over the hero, solid after it */
+  const header = document.querySelector('.site-header');
+  const darkEnd = document.getElementById('reviews');
+  const updateHeader = () => {
+    const overDark = darkEnd.getBoundingClientRect().bottom > header.offsetHeight;
+    header.classList.toggle('dark', overDark && scrollY > 10);
+    header.classList.toggle('solid', !overDark);
+  };
+
+  /* Reviews carousel (skeleton) */
+  if (new URLSearchParams(location.search).get('rv') === 'skeleton') document.documentElement.classList.add('show-skel');
+  const rvTrack = document.getElementById('rvTrack');
+  const rvDots = [...document.querySelectorAll('#rvDots i')];
+  const rvStep = () => rvTrack.querySelector('.rv-card').offsetWidth + 20;
+  document.getElementById('rvPrev').onclick = () => rvTrack.scrollBy({ left: -rvStep(), behavior: 'smooth' });
+  document.getElementById('rvNext').onclick = () => rvTrack.scrollBy({ left: rvStep(), behavior: 'smooth' });
+  rvTrack.addEventListener('scroll', () => {
+    const end = rvTrack.scrollLeft + rvTrack.clientWidth >= rvTrack.scrollWidth - 4;
+    rvDots.forEach((d, i) => d.classList.toggle('on', end ? i === rvDots.length - 1 : i === 0));
+  }, { passive: true });
+
+  function onScroll() { updateHeader(); updateSteps(); }
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll);
   onScroll();
@@ -942,6 +960,5 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   render();
 })();
 </script>
-
 </body>
 </html>
